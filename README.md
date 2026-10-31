@@ -1,39 +1,39 @@
-# 🔍 Classificador de Texto com IA
+# AI Text Classifier
 
-Sistema de classificação automática de textos desenvolvido com **Python** e **Java**, onde um modelo de Machine Learning treinado com scikit-learn classifica mensagens em categorias como Suporte Técnico, Cancelamento, Entrega e Financeiro.
+Automatic text classification system built with **Python** and **Java**. A machine learning model trained with scikit-learn sorts customer messages into categories such as Technical Support, Cancellation, Delivery and Billing.
 
 ---
 
-## 🧠 Como funciona
+## How it works
 
 ```
-Usuário envia texto
+User sends a text
         ↓
-Java (Spring Boot) — porta 8080
-        ↓ repassa para
-Python (Flask) — porta 5000
-        ↓ passa para
-Modelo scikit-learn (treinado por você)
-        ↓ retorna categoria
-Python → Java → Usuário
+Java (Spring Boot), port 8080
+        ↓ forwards to
+Python (Flask), port 5000
+        ↓ passes to
+scikit-learn model (trained from scratch)
+        ↓ returns the category
+Python → Java → User
 ```
 
-A grande diferença desse projeto: **a IA foi treinada do zero**, sem depender de nenhum serviço externo como ChatGPT ou Gemini.
+What makes this project different: **the model was trained from scratch**, with no dependency on external AI services such as ChatGPT or Gemini.
 
 ---
 
-## 🚀 Tecnologias
+## Tech stack
 
-| Linguagem | Framework | Função |
-|-----------|-----------|--------|
-| Python | Flask + scikit-learn | Treina o modelo e expõe como API |
-| Java | Spring Boot | Recebe requisições e chama o Python |
+| Language | Framework | Role |
+|----------|-----------|------|
+| Python | Flask + scikit-learn | Trains the model and exposes it as an API |
+| Java | Spring Boot | Receives requests and calls the Python service |
 
 ---
 
-## ▶️ Como rodar
+## Running locally
 
-### 1. Iniciar o Python (porta 5000)
+### 1. Start the Python service (port 5000)
 
 ```bash
 cd python
@@ -41,14 +41,14 @@ pip install flask scikit-learn
 python app.py
 ```
 
-### 2. Iniciar o Java (porta 8080)
+### 2. Start the Java service (port 8080)
 
 ```bash
 cd java
 ./mvnw spring-boot:run
 ```
 
-### 3. Testar
+### 3. Test it
 
 ```bash
 curl -X POST http://localhost:8080/classificar \
@@ -56,42 +56,46 @@ curl -X POST http://localhost:8080/classificar \
   -d '"meu computador não liga"'
 ```
 
-**Resposta:**
+**Response:**
 ```json
 {
   "categoria": "Suporte Técnico"
 }
 ```
 
+> The model is trained on Portuguese text, so the examples and category names are in Portuguese.
+
 ---
 
-## 📂 Estrutura do projeto
+## Project structure
 
 ```
 classificador-texto/
 ├── python/
-│   └── app.py          # Modelo ML + API Flask
+│   └── app.py              # ML model + Flask API
 └── java/
     └── src/
-        ├── controller/ # Recebe requisições
-        └── service/    # Chama o Python
+        ├── controller/     # Receives requests
+        └── service/        # Calls the Python service
 ```
 
 ---
 
-## 📊 Categorias disponíveis
+## Categories
 
-| Categoria | Exemplo de texto |
-|-----------|-----------------|
-| Suporte Técnico | "meu computador não liga" |
-| Cancelamento | "quero cancelar meu plano" |
-| Entrega | "cadê meu pedido?" |
-| Financeiro | "fui cobrado errado" |
+| Category | Example input | Meaning |
+|----------|---------------|---------|
+| Suporte Técnico | "meu computador não liga" | Technical support: "my computer won't turn on" |
+| Cancelamento | "quero cancelar meu plano" | Cancellation: "I want to cancel my plan" |
+| Entrega | "cadê meu pedido?" | Delivery: "where is my order?" |
+| Financeiro | "fui cobrado errado" | Billing: "I was charged incorrectly" |
 
 ---
 
-## 👨‍💻 Autor
+## Author
 
-**Tiago Banzato** — Estudante de ADS 3º período
+**Tiago Banzato**  
+Software developer · Dublin, Ireland
 
 [![GitHub](https://img.shields.io/badge/GitHub-tiagobanzato-black?logo=github)](https://github.com/tiagobanzato)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-banzato-0A66C2?logo=linkedin)](https://www.linkedin.com/in/banzato)
